@@ -12,12 +12,12 @@ export default function AllOrderStatistic() {
       isSuccess={isSuccess}
     >
       {data && (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-2 py-2 md:py-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 py-2 md:py-4">
           {data?.data.map((item) => {
             return (
               <div
                 key={item.status}
-                className="md:p-3  p-2 text-xs md:text-sm rounded-md bg-white border border-gray-300 gap-y-1 md:gap-y-2 flex flex-col"
+                className="md:p-3 shadow-l  p-2 text-xs md:text-sm rounded-md bg-white border border-gray-300 gap-y-1 md:gap-y-2 flex flex-col"
               >
                 <div className="flex justify-between">
                   <>

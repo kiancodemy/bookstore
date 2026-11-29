@@ -18,7 +18,8 @@ export const ENDPOINTS = {
   UPDATESingleBook: "/api/v1/admin/books",
   UPLOADBOOKIMAGE: "/api/v1/admin/books/uploadImage",
 
-GETALLORDERSTATUS:"/api/v1/order/status"
+  GETALLORDERSTATUS: "/api/v1/order/status",
+  GETALLORDERS: "/api/v1/admin/order",
 };
 
 // helper to build full URLs
