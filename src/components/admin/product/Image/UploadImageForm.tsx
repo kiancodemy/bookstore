@@ -2,6 +2,7 @@ import LoadingUploadImage from "./LoadingUploadImage ";
 import { FiUploadCloud } from "react-icons/fi";
 import { useParams } from "react-router-dom";
 import { TiDeleteOutline } from "react-icons/ti";
+import noImage from "@/assets/image/Persian No Image Placeholder.png";
 import { useUPloadBookImage } from "@/hooks/product/admin/UploadBookImage";
 import { useState } from "react";
 export default function UploadImageForm({
@@ -17,7 +18,7 @@ export default function UploadImageForm({
 
   const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    console.log(file);
+
     if (!file) {
       return;
     }
@@ -37,29 +38,37 @@ export default function UploadImageForm({
 
   const handleImage = () => {
     const formData = new FormData();
-    mutate({ id: Number(id), formData: formData });
 
     if (selectedImage) {
       formData.append("file", selectedImage);
+
+      mutate({ id: Number(id), formData: formData });
     } else {
       setError("هنوز تصویری انتخاب نکردید");
     }
   };
+
   return (
     <div className="flex flex-col gap-y-2 max-w-full">
       {/* image section */}
-      {Image && (
-        <div className="flex  justify-center items-center gap-3 p-2">
-          <div className="border-2 border-dashed border-gray-400 rounded-md p-2">
-            
+
+      <div className="flex  justify-center items-center gap-3 p-2">
+        <div className="border-2 border-dashed border-gray-400 rounded-md p-2">
+          {Image ? (
             <img
               className="w-22 h-22 sm:w-24 sm:h-24 md:w-35 md:h-35 object-cover rounded-md"
               src={Image}
               alt="Current book image"
             />
-          </div>
+          ) : (
+            <img
+              className="w-22 h-22 sm:w-24 sm:h-24 md:w-35 md:h-35 object-cover rounded-md"
+              src={noImage}
+              alt="Current book image"
+            ></img>
+          )}
         </div>
-      )}
+      </div>
 
       <div className="flex items-center flex-col gap-y-4 border-2 border-blue-500 border-dashed rounded-md p-4">
         <FiUploadCloud className="text-blue-500  md:h-8 h-5 w-5 md:w-8"></FiUploadCloud>

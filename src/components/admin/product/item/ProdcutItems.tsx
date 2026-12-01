@@ -9,18 +9,18 @@ export default function ProdcutItems() {
   const books = data?.data?.content ?? [];
 
   return (
-    <div className="grow flex flex-col min-h-0 p-10 gap-y-6 bg-yellow-200">
+    <div className="flex flex-col min-h-0 p-5 gap-y-6 ">
       <ErrorBoundry
         isLoading={isLoading}
         isError={isError}
         isSuccess={isSuccess}
         error={error?.response?.data?.message}
       >
-        <div className="flex flex-col container gap-y-4">
+        <div className="flex flex-col  gap-y-4">
           {books.length === 0 ? (
             <Empty message="محصولی موجود نمیباشد" />
           ) : (
-            <div className="grid  bg-blue-300 overflow-hidden gap-5  rounded-md grid-cols-2 md:grid-cols-4">
+            <div className="grid  relative overflow-visible  gap-2 p-4  rounded-md grid-cols-2 md:grid-cols-4">
               {books.map((item) => (
                 <ProductItem key={item.title} item={item} />
               ))}

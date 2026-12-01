@@ -6,7 +6,7 @@ export default function Error({ message }: { message: string }) {
         <span className="self-center py-2 px-4 bg-red-500 text-white rounded-md">
           {message}
         </span>
-        <Link className="p-3 bg-blue-500 text-white text-white rounded-md" to={"/"}>
+        <Link className="p-3 bg-blue-500  text-white rounded-md" to={"/"}>
           بازگشت به صفحه اصلی
         </Link>
       </div>

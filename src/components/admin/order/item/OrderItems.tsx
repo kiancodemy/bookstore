@@ -1,6 +1,7 @@
 import ErrorBoundry from "@/components/Error/ErrorBoundry";
 import { useAllOrders } from "@/hooks/order/admin/AllOrders";
 import OrderItem from "./OrderItem";
+import Empty from "@/components/Error/Empty";
 import Pagination from "@/components/pagination/Pagination";
 export default function OrderItems() {
   const { data, isError, error, isLoading, isSuccess } = useAllOrders();
@@ -12,11 +13,14 @@ export default function OrderItems() {
       isLoading={isLoading}
       isSuccess={isSuccess}
     >
-      {data?.data && (
+      {data?.data.content.length == 0 && (
+        <Empty message="محصولی موجود نمیباشد" />
+      )}
+      {data?.data?.content.length && (
         <div className="flex bg-white rounded-md p-4 gap-y-20 flex-col">
           <div className="flex flex-col gap-y-3">
             {data.data.content.map((item) => (
-              <OrderItem item={item}></OrderItem>
+              <OrderItem key={item.id} item={item}></OrderItem>
             ))}
           </div>
 

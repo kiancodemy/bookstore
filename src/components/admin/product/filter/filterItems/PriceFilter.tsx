@@ -7,13 +7,13 @@ export default function PriceFilter() {
 
   const handleCommit = (values: number[]) => {
     const [min, max] = values;
-    
+
     setSearchParams((prev) => {
-       const next = new URLSearchParams(prev);
+      const next = new URLSearchParams(prev);
       next.set("minPrice", String(min));
       next.set("maxPrice", String(max));
       next.delete("page");
-      return next
+      return next;
     });
   };
   return (
@@ -27,6 +27,7 @@ export default function PriceFilter() {
           <span>{new Intl.NumberFormat("fa-IR").format(range[0])}</span>
         </div>
         <Slider.Root
+          step={100000}
           className="relative flex items-center w-full h-5"
           value={range}
           onValueCommit={handleCommit} // r

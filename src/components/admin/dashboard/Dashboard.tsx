@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 export default function Dashboard({ open }: { open: boolean }) {
   return (
     <div
-      className={`transition-[width] md:block hidden pt-14 gap-y-3 bg-blue-950 top-0 overflow-hidden duration-300 ease-in-out sticky rounded-md h-screen ${open ? " w-1/6" : "w-0 "}`}
+      className={`transition-[width] md:block hidden pt-14 gap-y-3 bg-blue-950 top-0 overflow-hidden duration-300 ease-in-out sticky rounded-md shrink-0 h-screen ${open ? " w-1/6" : "w-0 "}`}
     >
       <div className=" flex flex-col *:text-sm p-2 md:p-4 gap-y-6">
         {menuItems.map((item) => (

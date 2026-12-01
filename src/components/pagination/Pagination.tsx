@@ -20,7 +20,7 @@ export default function Pagination({ pageNumber,currenctpage }: PaginationProps)
   };
 
   return (
-    <div className="flex justify-center flex-wrap gap-3">
+    <div className="flex flex-row-reverse justify-center flex-wrap gap-3">
       {Array.from({ length: pageNumber }, (_, index) => {
         
 

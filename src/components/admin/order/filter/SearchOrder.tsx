@@ -2,20 +2,22 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 export default function SearchOrder() {
   const [, setSearchParams] = useSearchParams();
-  const [search, setSearch] = useState<string>("");
+  const [search, setSearch] = useState<string>();
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (search && search.length > 0) {
+      if (search) {
         setSearchParams((prev) => {
           const next = new URLSearchParams(prev);
-          next.set("Search", String(search));
+          next.set("search", String(search));
+          next.delete("status");
           next.set("page", "0");
           return next;
         });
       } else {
         setSearchParams((prev) => {
           const next = new URLSearchParams(prev);
-          next.delete("Search");
+          next.delete("search");
+          
 
           return next;
         });

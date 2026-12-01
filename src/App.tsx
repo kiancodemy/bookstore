@@ -1,4 +1,5 @@
 import "./App.css";
+import Product from "./components/admin/product/Product";
 import ProdcutPage from "./pages/admin/prodcut/ProdcutPage";
 import { Routes, Route } from "react-router-dom";
 import Authentication from "./components/Authentication/Authentication";
@@ -49,6 +50,7 @@ function App() {
               </Suspense>
             }
           ></Route>
+
           <Route path="admin" element={<AdminSkeleton></AdminSkeleton>}>
             <Route
               path="orders"
@@ -57,27 +59,23 @@ function App() {
                   <Order></Order>
                 </Suspense>
               }
-            >
-             
-            </Route>
+            ></Route>
             <Route
               path="products"
               element={
                 <Suspense fallback={<Loading></Loading>}>
-                  <ProdcutPage></ProdcutPage>
+                  <Product></Product>
                 </Suspense>
               }
-            >
-             
-            </Route>
-             <Route
-                path="updateItem/:id"
-                element={
-                  <Suspense >
-                    <UpdateItem ></UpdateItem>
-                  </Suspense>
-                }
-              ></Route>
+            ></Route>
+            <Route
+              path="updateItem/:id"
+              element={
+                <Suspense>
+                  <UpdateItem></UpdateItem>
+                </Suspense>
+              }
+            ></Route>
             <Route
               path="newProduct"
               element={

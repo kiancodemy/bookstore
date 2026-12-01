@@ -65,13 +65,13 @@ export const orderStatusFilter: Record<string, OrderStatusFilter> = {
 type AllOrderStatus = {
   id: number;
   label: string;
-  value: string | null;
+  value: string
 };
 export const AllOrderStatus: AllOrderStatus[] = [
   {
     id: 0,
     label: "همه",
-    value: null,
+    value: "",
   },
   {
     id: 1,
