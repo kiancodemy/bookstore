@@ -3,15 +3,19 @@ import { AxiosError } from "axios";
 import toasters from "@/utility/toaster";
 import { apiUrl, ENDPOINTS } from "@/constant/Api";
 import type { LoginResponse } from "@/type/Authnetication.Type";
-import type { CreateCategory } from "@/type/categotyType";
+import type { CreateSubCategory } from "@/type/SubCategory";
 import { api } from "@/constant/Axios";
 import { useQueryClient } from "@tanstack/react-query";
 import useModalHanlder from "@/store/useModals";
 export function useCreateCategory() {
   const closeModal = useModalHanlder().setcategoryModal;
   const queryClient = useQueryClient();
-  return useMutation<LoginResponse, AxiosError<LoginResponse>, CreateCategory>({
-    mutationFn: async (data: CreateCategory) => {
+  return useMutation<
+    LoginResponse,
+    AxiosError<LoginResponse>,
+    CreateSubCategory
+  >({
+    mutationFn: async (data: CreateSubCategory) => {
       const res = await api.post<LoginResponse>(
         apiUrl(ENDPOINTS.CREATECATEGORY),
         data,

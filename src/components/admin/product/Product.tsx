@@ -11,7 +11,7 @@ export default function Product() {
       <div className="md:flex  md:flex-col hide basis-2/8 ">
         <ProductFilter></ProductFilter>
       </div>
-      <div className="flex flex-col gap-y-4 overflow-hidden">
+      <div className="flex flex-col grow gap-y-4 overflow-hidden">
         
         <ProdcutHeader></ProdcutHeader>
         <ProdcutItems></ProdcutItems>

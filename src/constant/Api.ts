@@ -22,5 +22,11 @@ export const ENDPOINTS = {
   GETALLORDERS: "/api/v1/admin/order",
 };
 
+export const UserENDPOINTS = {
+  GETALLCATEGORIES:"/api/v1/categories"
+ 
+
+};
+
 // helper to build full URLs
 export const apiUrl = (endpoint: string) => `${API_URL}${endpoint}`;

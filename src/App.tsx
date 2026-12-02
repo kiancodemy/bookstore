@@ -20,11 +20,14 @@ const UpdateItem = lazy(
 const ResetPassword = lazy(
   () => import("@/components/Authentication/ResetPassword"),
 );
+import HomePage from "./components/HomePage/HomePage";
 function App() {
   return (
     <div>
       <Routes>
         <Route path="/" element={<Authentication />}>
+          <Route index element={<HomePage></HomePage>}></Route>
+
           <Route
             path="login"
             element={

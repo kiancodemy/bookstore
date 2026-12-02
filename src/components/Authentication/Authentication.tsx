@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Footer from "../footer/Footer";
 import Loading from "../Loading/Loading";
+import Header from "../Header/Header";
 import { refreshToken } from "@/hooks/authentication/RefreshToken";
 interface AuthenticationProps {
   /** set false to disable the unmount guard */
@@ -42,6 +43,8 @@ export default function Authentication({
 
   return (
     <div className="flex flex-col min-h-screen">
+      <Header></Header>
+      
       <Outlet></Outlet>
       <Footer></Footer>
     </div>

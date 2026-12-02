@@ -16,7 +16,7 @@ export default function ProdcutItems() {
         isSuccess={isSuccess}
         error={error?.response?.data?.message}
       >
-        <div className="flex flex-col  gap-y-4">
+        <div className="flex flex-col gap-y-4">
           {books.length === 0 ? (
             <Empty message="محصولی موجود نمیباشد" />
           ) : (
