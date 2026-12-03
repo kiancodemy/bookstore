@@ -4,7 +4,7 @@ import { FaClock } from "react-icons/fa6";
 import { FaHeadphones } from "react-icons/fa"; 
 export default function Footer() {
   return (
-    <div className="max-w-full relative bg-green container flex py-12 flex-col gap-y-5 rounded-md   mx-auto">
+    <div className="max-w-full relative bg-blue-500 container flex py-12 flex-col gap-y-5 rounded-md   mx-auto">
       {/**footer infop  */}
       <div className=" rounded-md grid  max-w-4xl container mx-auto grid-cols-2  p-3 md:grid-cols-6 gap-3">
         {footerInfo.map((item) => {

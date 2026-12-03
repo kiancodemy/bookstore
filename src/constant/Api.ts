@@ -23,9 +23,8 @@ export const ENDPOINTS = {
 };
 
 export const UserENDPOINTS = {
-  GETALLCATEGORIES:"/api/v1/categories"
- 
-
+  GETALLCATEGORIES: "/api/v1/categories",
+  GetBooksByYEAR: "/api/v1/book/year",
 };
 
 // helper to build full URLs

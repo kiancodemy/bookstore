@@ -33,7 +33,7 @@ export const languageOptions: SelectOption<Language>[] = [
 
 export type Language = (typeof Languages)[keyof typeof Languages];
 // => "PERSIAN" | "ENGLISH" | "ARABIC" | "FRENCH" | "GERMAN"
-
+/// the input for creating new book ////
 export type CreateBookType = {
   title: string;
   description: string | null;
@@ -48,6 +48,8 @@ export type CreateBookType = {
   categoryId: number;
   subcategoryId: number;
 };
+
+/// input for updating a book///
 export type UpdateBookType = {
   id: number;
   status: boolean;
@@ -97,22 +99,38 @@ type Page = {
   totalElements: number;
   totalPages: number;
 };
-
+/// filtered prodcut reposne ///
 export type productResponse = {
   message: string;
   data: Page;
 };
+/// get reposne from book by id ///
 export type SingBookRespopnse = {
   message: string;
   data: singleBook;
 };
-
+/// resposne we recieve afterupload iamge
 export type UploadBookImageResponse = {
   message: string;
   data: { file: string };
 };
 
+/// upload iamge input 
 export type UploadBookImageVariables= {
   id?: number;
   formData: FormData;
+}
+
+
+
+export interface BookbyYear {
+  publicationYear: number;
+  bookCount: number;
+  totalBooks: number;
+}
+/// book response group by year  for home page///
+
+export interface BookResponseByYear {
+  message: string;
+  data:  BookbyYear[];
 }
