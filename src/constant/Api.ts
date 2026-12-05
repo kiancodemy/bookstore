@@ -25,6 +25,8 @@ export const ENDPOINTS = {
 export const UserENDPOINTS = {
   GETALLCATEGORIES: "/api/v1/categories",
   GetBooksByYEAR: "/api/v1/book/year",
+  GetLATESTBooks: "/api/v1/book/lastest",
+  UPDATEUSERINFO: "/api/v1/user",
 };
 
 // helper to build full URLs

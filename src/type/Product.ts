@@ -69,7 +69,7 @@ export type UpdateBookType = {
 export type singleBook = {
   id: number;
   title: string;
-  coverImageUrl:string|null;
+  coverImageUrl: string | null;
   description: string | null;
   publisher: string | null;
   translator: string | null;
@@ -115,13 +115,11 @@ export type UploadBookImageResponse = {
   data: { file: string };
 };
 
-/// upload iamge input 
-export type UploadBookImageVariables= {
+/// upload iamge input
+export type UploadBookImageVariables = {
   id?: number;
   formData: FormData;
-}
-
-
+};
 
 export interface BookbyYear {
   publicationYear: number;
@@ -132,5 +130,37 @@ export interface BookbyYear {
 
 export interface BookResponseByYear {
   message: string;
-  data:  BookbyYear[];
+  data: BookbyYear[];
+}
+
+/// latest four book for each active category ///
+export interface LatestBooks {
+  id: number;
+  title: string;
+  coverImageUrl: string | null;
+  price: number;
+  categoryName: string;
+  inStock: true;
+}
+
+export interface LatestBooksByCategoryName {
+  categoryName: string;
+  latestBooks: LatestBooks[];
+}
+
+export interface LatestBooksResponse {
+  message: string;
+  data: LatestBooksByCategoryName[];
+}
+
+/// update user info ///
+export interface UpdateUserInfoRequest {
+  name: string;
+  lastName: string;
+  email: string;
+}
+/// update user info response  ///
+export interface UpdateUserInfoResponse {
+  message: string;
+  data: string | null;
 }

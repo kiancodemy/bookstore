@@ -1,6 +1,8 @@
 import "./App.css";
+import DashBoard from "./components/dashboard/Dashboard";
 import Product from "./components/admin/product/Product";
-import ProdcutPage from "./pages/admin/prodcut/ProdcutPage";
+import EditProfile from "./components/dashboard/EditProfile";
+import DashBoardSkeleton from "./components/dashboard/DashBoardSkeleton";
 import { Routes, Route } from "react-router-dom";
 import Authentication from "./components/Authentication/Authentication";
 import { lazy, Suspense } from "react";
@@ -23,9 +25,16 @@ const ResetPassword = lazy(
 import HomePage from "./components/HomePage/HomePage";
 function App() {
   return (
-    <div>
+    <div className="bg-gray-50">
       <Routes>
         <Route path="/" element={<Authentication />}>
+          <Route path="my" element={<DashBoardSkeleton></DashBoardSkeleton>}>
+            <Route path="dashboard" element={<DashBoard></DashBoard>}></Route>
+            <Route
+              path="editProfile"
+              element={<EditProfile></EditProfile>}
+            ></Route>
+          </Route>
           <Route index element={<HomePage></HomePage>}></Route>
 
           <Route
