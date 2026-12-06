@@ -20,6 +20,7 @@ export default function Menue() {
         return (
           <NavLink
             to={item.path}
+            key={item.title}
             className={({ isActive }) =>
               `flex cursor-pointer md:text-sm ${isActive ? "text-blue-800 -translate-x-4" : "text-gray-400 translate-x-0"} transition-transform duration-300 items-center gap-x-2 px-2`
             }

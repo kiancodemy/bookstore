@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
+
 import toasters from "@/utility/toaster";
 import { apiUrl, UserENDPOINTS } from "@/constant/Api";
 import useAuthStore from "@/store/useAuthStore";
@@ -9,7 +10,7 @@ import type {
   UpdateUserInfoResponse,
 } from "@/type/Product";
 
-export function useUPdateUser() {
+export function useUpdateUser() {
   const setjwt = useAuthStore((s) => s.setJwtToken);
 
   return useMutation<

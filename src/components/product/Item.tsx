@@ -4,10 +4,10 @@ import { Link } from "react-router-dom";
 export default function Item({ item }: { item: product }) {
   return (
     <div className="border divide-y  divide-gray-300 divide-opacity-25  border-gray-200 shadow-lg p-3 md:text-base text-sm bg-white text-center rounded-xl flex flex-col  gap-y-1">
-      <div className="bg-blue-100 z-10 relative h-50 rounded-md">1
+      <div className="bg-blue-100 z-10 relative h-40 md:h-50 rounded-md">
         {item.coverImageUrl ? (
           <img
-            className="left-1/2 z-1000 w-7/10 h-53 -top-8 object-cover -translate-x-1/2 absolute"
+            className="left-1/2 z-1000 h-40 w-8/10 md:w-7/10 md:h-53 -top-8 object-cover -translate-x-1/2 absolute"
             src={`${item.coverImageUrl}`}
             alt={`${item.coverImageUrl}`}
           />
@@ -15,7 +15,7 @@ export default function Item({ item }: { item: product }) {
           <img
             className="w-full h-fit  object-cover"
             src={`${a}`}
-            alt={`${a}`}
+            alt="no picture"
           ></img>
         )}
       </div>

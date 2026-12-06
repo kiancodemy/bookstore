@@ -13,7 +13,7 @@ export default function DashBoardSkeleton() {
     }
   }, [jwt,navigate]);
   return (
-    <div className="flex md:items-start gap-x-2 gap-y-2 md:flex-row  flex-col container mx-auto pt-10 pb-20 px-4">
+    <div className="flex md:items-start gap-x-6 gap-y-2 md:flex-row  flex-col container mx-auto pt-10 pb-20 px-4">
       <div className="basis-1/5 shrink-0">
         <Menue></Menue>
       </div>

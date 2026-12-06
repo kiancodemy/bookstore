@@ -1,6 +1,7 @@
 import "./App.css";
 import DashBoard from "./components/dashboard/Dashboard";
 import Product from "./components/admin/product/Product";
+import Adresses from "./components/dashboard/Adresses";
 import EditProfile from "./components/dashboard/EditProfile";
 import DashBoardSkeleton from "./components/dashboard/DashBoardSkeleton";
 import { Routes, Route } from "react-router-dom";
@@ -33,6 +34,10 @@ function App() {
             <Route
               path="editProfile"
               element={<EditProfile></EditProfile>}
+            ></Route>
+            <Route
+              path="addresses"
+              element={<Adresses></Adresses>}
             ></Route>
           </Route>
           <Route index element={<HomePage></HomePage>}></Route>
