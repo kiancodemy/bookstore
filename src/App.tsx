@@ -1,10 +1,12 @@
 import "./App.css";
 import DashBoard from "./components/dashboard/Dashboard";
 import Product from "./components/admin/product/Product";
+import SingleProduct from "./components/product/SingleProduct";
 import Adresses from "./components/dashboard/Adresses";
 import EditProfile from "./components/dashboard/EditProfile";
 import DashBoardSkeleton from "./components/dashboard/DashBoardSkeleton";
 import { Routes, Route } from "react-router-dom";
+import AllProducts from "./components/product/AllProducts";
 import Authentication from "./components/Authentication/Authentication";
 import { lazy, Suspense } from "react";
 import AdminSkeleton from "./components/admin/AdminSkeleton";
@@ -29,16 +31,17 @@ function App() {
     <div className="bg-gray-50">
       <Routes>
         <Route path="/" element={<Authentication />}>
+          <Route path="products">
+            <Route path="all" element={<AllProducts></AllProducts>}></Route>
+            <Route path=":id" element={<SingleProduct></SingleProduct>}></Route>
+          </Route>
           <Route path="my" element={<DashBoardSkeleton></DashBoardSkeleton>}>
             <Route path="dashboard" element={<DashBoard></DashBoard>}></Route>
             <Route
               path="editProfile"
               element={<EditProfile></EditProfile>}
             ></Route>
-            <Route
-              path="addresses"
-              element={<Adresses></Adresses>}
-            ></Route>
+            <Route path="addresses" element={<Adresses></Adresses>}></Route>
           </Route>
           <Route index element={<HomePage></HomePage>}></Route>
 

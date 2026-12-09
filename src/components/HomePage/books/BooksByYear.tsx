@@ -34,7 +34,7 @@ export default function BooksByYear() {
                 <p>کتاب</p>
               </div>
               <Link
-                to={`all?publicationYear=${items.publicationYear}`}
+                to={`products/all?publicationYear=${items.publicationYear}`}
                 className="bg-gray-200 text-gray-400 hover:bg-blue-500 hover:text-white justify-between cursor-pointer self-stretch p-2 flex items-center gap-x-2 text-xs md:text-sm rounded-lg"
               >
                 <p>مشاهده</p>

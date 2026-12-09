@@ -9,10 +9,8 @@ import {
   MdDashboard,
   MdEdit,
   MdLocationOn,
-  MdAccountBalanceWallet,
   MdShoppingBag,
   MdShoppingCart,
-  MdFavorite,
 } from "react-icons/md";
 
 export const userMenuItems: UserMenuItem[] = [
@@ -31,11 +29,7 @@ export const userMenuItems: UserMenuItem[] = [
     path: "/my/addresses",
     icon: MdLocationOn,
   },
-  {
-    title: "کیف پول",
-    path: "/my/wallet",
-    icon: MdAccountBalanceWallet,
-  },
+
   {
     title: "سفارش‌ها",
     path: "/my/orders",
@@ -46,5 +40,4 @@ export const userMenuItems: UserMenuItem[] = [
     path: "/my/cart",
     icon: MdShoppingCart,
   },
- 
 ];

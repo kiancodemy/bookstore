@@ -164,3 +164,27 @@ export interface UpdateUserInfoResponse {
   message: string;
   data: string | null;
 }
+
+// get tyhe single book ///
+export type Singlebook = {
+  id: number;
+  title: string;
+  status: boolean;
+  language: string;
+  pages: number;
+  price: number;
+  costPrice: number;
+  stock: number;
+  publicationYear: number;
+  description: string | null;
+  publisher: string | null;
+  translator: string | null;
+  coverImageUrl: string | null;
+  categoryId: number | null;
+  subCategoryId: number | null;
+};
+
+export type SingleBookResponse = {
+  message: string;
+  data: SingBookRespopnse;
+};

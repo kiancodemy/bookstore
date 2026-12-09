@@ -27,11 +27,10 @@ export const UserENDPOINTS = {
   GetBooksByYEAR: "/api/v1/book/year",
   GetLATESTBooks: "/api/v1/book/lastest",
   UPDATEUSERINFO: "/api/v1/user",
-  CREATNEWADDRESS:"/api/v1/address",
-  GETALLUSERADDRESS:"/api/v1/address",
-  UPDATEADDRESS:"/api/v1/address/",
-  DELETEADDRESS:"/api/v1/address/"
-
+  CREATNEWADDRESS: "/api/v1/address",
+  GETALLUSERADDRESS: "/api/v1/address",
+  UPDATEADDRESS: "/api/v1/address/",
+  DELETEADDRESS: "/api/v1/address/",
 };
 
 // helper to build full URLs

@@ -29,7 +29,7 @@ export default function Item({ item }: { item: product }) {
 
       <Link
         className="bg-green-500 cursor-pointer  p-2 rounded-md text-white"
-        to={`${item.title}`}
+        to={`/products/${item.id}`}
       >
         مشاهده
       </Link>

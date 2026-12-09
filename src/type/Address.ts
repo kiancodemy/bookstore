@@ -16,7 +16,7 @@ export type UpdateAddressRequest = {
   postalCode: string;
   phoneNumber: string;
   staticNumber: string;
-  description: string | null;
+  description: string
  
 };
 

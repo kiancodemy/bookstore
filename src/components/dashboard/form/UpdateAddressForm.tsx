@@ -4,7 +4,6 @@ import { IoCloseOutline } from "react-icons/io5";
 import useModalHanlder from "@/store/useModals";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { getProvincesList, getCities } from "@code-plate/iran-cities";
-
 // Province options
 const provinceOptions = getProvincesList().map((province) => ({
   value: province.fa,
@@ -25,6 +24,7 @@ type AddressRequest = {
   description: string;
 };
 import type { AddressType } from "@/type/Address";
+import { useUpdateAddress } from "@/hooks/address/UpdateUserAddress";
 
 export default function UpdateAddressForm({
   address,
@@ -65,9 +65,10 @@ export default function UpdateAddressForm({
       label: city.fa,
     }));
   }, [selectedProvince]);
+  const { mutate, isPending } = useUpdateAddress(address.id);
 
   const onSubmit = (data: AddressRequest) => {
-    console.log(data);
+    mutate(data);
   };
 
   const inputClass =
@@ -266,10 +267,11 @@ export default function UpdateAddressForm({
         {/* Submit */}
         <div className="flex justify-start pt-3 border-t border-gray-200">
           <button
+            disabled={isPending}
             type="submit"
-            className="bg-green text-white rounded-md px-8 py-2.5 text-sm hover:bg-green-500 cursor-pointer"
+            className="bg-green disabled:bg-gray-400 text-white rounded-md px-8 py-2.5 text-sm hover:bg-green-500 cursor-pointer"
           >
-            ثبت آدرس
+            به روز رسانی آدرس
           </button>
         </div>
       </form>

@@ -16,7 +16,7 @@ export default function AllCategory() {
             const Icon = categoryIcons[key]?.icon;
             return (
               <Link
-                to={`/category/${item.name}`}
+                to={`/products/all/?categoryName=${item.name}`}
                 className="border-gray-300 gap-y-5  cursor-pointer hover:shadow-lg  justify-center items-center h-40 md:h-50 flex flex-col border-2 bg-white font-farsi-bold rounded-xl "
               >
                 {Icon && <Icon className="md:w-11 h-8 w-8 md:h-11"></Icon>}

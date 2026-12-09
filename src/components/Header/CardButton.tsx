@@ -1,5 +1,5 @@
 import { CiShoppingBasket } from "react-icons/ci";
-import UserTitle from "./UserTitle";
+import UserTitle from "./Title/UserTitle";
 export default function CardButton() {
   return (
     <div className="flex flex-row-reverse gap-x-3">
